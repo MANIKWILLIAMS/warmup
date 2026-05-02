@@ -107,23 +107,45 @@ function init() {
     });
   }
 
+  // Persistent Login Check
+  const savedUser = localStorage.getItem('prism_user');
+  if (savedUser) {
+    usernameInput.value = savedUser;
+    handleJoin();
+  }
+
+  const logoutBtn = document.getElementById('logout-btn');
+  if (logoutBtn) logoutBtn.addEventListener('click', handleLogout);
+
   setupSocketListeners();
 }
 
 function handleJoin() {
   const name = usernameInput.value.trim();
-  if (!name) return;
+  if (!name) {
+    alert("Please enter a name to join.");
+    return;
+  }
   
   currentUser = name;
+  localStorage.setItem('prism_user', name);
+  
   displayName.textContent = currentUser;
   userAvatar.textContent = currentUser.charAt(0).toUpperCase();
   
   loginModal.classList.add('hidden');
   appContainer.classList.remove('hidden');
 
-  // Connect socket and fetch initial data
-  socket.connect();
+  // Connect socket if not connected
+  if (!socket.connected) {
+    socket.connect();
+  }
   fetchInitialData();
+}
+
+function handleLogout() {
+  localStorage.removeItem('prism_user');
+  location.reload();
 }
 
 async function fetchInitialData() {
@@ -143,6 +165,7 @@ async function fetchInitialData() {
     renderPages();
   } catch (error) {
     console.error('Failed to fetch initial data:', error);
+    showNotification('Error loading data. Please check your connection.');
   }
 }
 

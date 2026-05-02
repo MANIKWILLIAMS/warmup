@@ -4,17 +4,33 @@ const path = require('path');
 const dbPath = path.join(__dirname, 'database.json');
 
 // Initialize database file if it doesn't exist
-if (!fs.existsSync(dbPath)) {
-    fs.writeFileSync(dbPath, JSON.stringify({ tasks: [], messages: [], pages: [] }, null, 2));
+function initDB() {
+    try {
+        if (!fs.existsSync(dbPath)) {
+            fs.writeFileSync(dbPath, JSON.stringify({ tasks: [], messages: [], pages: [] }, null, 2));
+        }
+    } catch (err) {
+        console.error("Critical: Failed to initialize database file", err);
+    }
 }
+initDB();
 
 function readDb() {
-    const data = fs.readFileSync(dbPath, 'utf8');
-    return JSON.parse(data);
+    try {
+        const data = fs.readFileSync(dbPath, 'utf8');
+        return JSON.parse(data);
+    } catch (error) {
+        console.error("Database Read Error:", error);
+        return { tasks: [], messages: [], pages: [] };
+    }
 }
 
 function writeDb(data) {
-    fs.writeFileSync(dbPath, JSON.stringify(data, null, 2));
+    try {
+        fs.writeFileSync(dbPath, JSON.stringify(data, null, 2));
+    } catch (error) {
+        console.error("Database Write Error:", error);
+    }
 }
 
 function getTasks() {
