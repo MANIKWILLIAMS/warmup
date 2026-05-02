@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prism - Team Coordination</title>
+  <link rel="stylesheet" href="./style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  
+  <div id="login-modal" class="modal">
+    <div class="modal-content glass">
+      <h2>Welcome to Prism</h2>
+      <p>Enter your display name to join the workspace.</p>
+      <input type="text" id="username-input" placeholder="Your Name" autocomplete="off">
+      <button id="join-btn" class="btn primary">Enter Workspace</button>
+    </div>
+  </div>
+
+  <div id="app-container" class="hidden">
+    <!-- Top Navigation -->
+    <header class="top-nav glass">
+      <div class="top-nav-brand">
+        <div class="logo">🚀</div>
+        <h1>The Next Big Thing</h1>
+      </div>
+      <nav class="top-nav-links">
+        <a href="#" id="nav-summary">Summary</a>
+        <a href="#" id="nav-board" class="active">Board</a>
+        <a href="#" id="nav-list">List</a>
+        <a href="#" id="nav-calendar">Calendar</a>
+        <a href="#" id="nav-timeline">Timeline</a>
+        <a href="#" id="nav-forms">Forms</a>
+        <a href="#" id="nav-pages">Pages</a>
+        <a href="#" id="nav-issues">Issues</a>
+        <a href="#" id="nav-reports">Reports</a>
+        <a href="#" id="nav-shortcuts">Shortcuts ⌄</a>
+        <a href="#" id="nav-apps">Apps ⌄</a>
+      </nav>
+      <div class="user-profile">
+        <div class="avatar" id="user-avatar">?</div>
+        <span id="display-name">User</span>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <!-- Views Container -->
+      <div class="views-container">
+        <!-- Main Command Center (Board View) -->
+    <main id="command-center-view" class="command-center">
+      <header>
+        <h2>Command Center</h2>
+        <button id="add-task-btn" class="btn primary">+ New Task</button>
+      </header>
+
+      <div class="kanban-board">
+        <!-- To Do -->
+        <div class="kanban-column" id="col-todo" data-status="todo">
+          <h3>To Do <span class="badge">0</span></h3>
+          <div class="task-list"></div>
+        </div>
+        <!-- In Progress -->
+        <div class="kanban-column" id="col-inprogress" data-status="inprogress">
+          <h3>In Progress <span class="badge">0</span></h3>
+          <div class="task-list"></div>
+        </div>
+        <!-- Done -->
+        <div class="kanban-column" id="col-done" data-status="done">
+          <h3>Done <span class="badge">0</span></h3>
+          <div class="task-list"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Analytics View -->
+    <main id="analytics-view" class="analytics-view hidden glass">
+      <header>
+        <h2>Task Analytics</h2>
+        <p>A comprehensive overview of all tasks raised in the workspace.</p>
+      </header>
+      <div class="analytics-content">
+        <table class="analytics-table">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Description</th>
+              <th>Priority</th>
+              <th>Status</th>
+              <th>Assignee</th>
+            </tr>
+          </thead>
+          <tbody id="analytics-table-body">
+            <!-- Analytics rows will go here -->
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+        <!-- New Placeholder Views -->
+        <main id="summary-view" class="analytics-view hidden glass">
+          <header><h2>Summary</h2><p>Dashboard overview coming soon.</p></header>
+        </main>
+        <main id="calendar-view" class="analytics-view hidden glass">
+          <header><h2>Calendar</h2><p>Monthly view of tasks based on due dates.</p></header>
+          <div class="calendar-grid" id="calendar-grid"></div>
+        </main>
+        <main id="timeline-view" class="analytics-view hidden glass">
+          <header><h2>Timeline</h2><p>Gantt chart timeline coming soon.</p></header>
+        </main>
+        <main id="forms-view" class="analytics-view hidden glass">
+          <header><h2>Forms</h2><p>Custom submission forms coming soon.</p></header>
+        </main>
+        <main id="pages-view" class="analytics-view hidden glass">
+          <header>
+            <h2>Pages</h2>
+            <button id="new-page-btn" class="btn primary">+ New Page</button>
+          </header>
+          <div class="pages-list" id="pages-list"></div>
+        </main>
+        <main id="issues-view" class="analytics-view hidden glass">
+          <header><h2>Issues</h2><p>Detailed issue tracking coming soon.</p></header>
+        </main>
+        <main id="reports-view" class="analytics-view hidden glass">
+          <header><h2>Reports</h2><p>Advanced reporting coming soon.</p></header>
+        </main>
+      </div> <!-- End views-container -->
+
+      <!-- Communication Panel -->
+      <aside class="chat-panel glass">
+        <header>
+          <h3>Team Comms</h3>
+        </header>
+        <div class="messages" id="messages-container">
+          <!-- Messages go here -->
+        </div>
+        <div class="chat-input-area">
+          <input type="text" id="chat-input" placeholder="Type a message..." autocomplete="off">
+          <button id="send-msg-btn" class="btn icon-btn">➤</button>
+        </div>
+      </aside>
+    </div> <!-- End workspace -->
+
+  <!-- New Task Modal -->
+  <div id="task-modal" class="modal hidden">
+    <div class="modal-content glass">
+      <h2>Create New Task</h2>
+      <input type="text" id="task-title" placeholder="Task Title">
+      <textarea id="task-desc" placeholder="Task Description" rows="3"></textarea>
+      <select id="task-priority">
+        <option value="low">Low Priority</option>
+        <option value="medium" selected>Medium Priority</option>
+        <option value="high">High Priority</option>
+      </select>
+      <div class="modal-actions">
+        <button id="cancel-task-btn" class="btn secondary">Cancel</button>
+        <button id="save-task-btn" class="btn primary">Create</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notifications -->
+  <div id="notification-container" class="notification-container"></div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
